@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Field Guide",
+    "slug": "tripare-dog-breeds",
+    "version": "1.0.0",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.tripare.fieldguide"
+    },
+    "ios": {
+      "bundleIdentifier": "com.tripare.fieldguide"
+    }
+  }
+}

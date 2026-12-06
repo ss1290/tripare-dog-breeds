@@ -1,0 +1,8 @@
+# Technical decisions
+
+- Zustand lets the list, sync banner, and detail screen subscribe to the data they use. The catalog holds ID-keyed records so navigation can carry a breed ID and display name.
+- AsyncStorage keeps setup light and allows a full catalog replacement with a single write. A versioned key makes future migrations explicit. On Android, keep an eye on both the per-row read limit and the database quota as the catalog grows.
+- The 283-row workload is small enough to filter and group in memory. Each API record contains richer payloads such as nested traits, coat, origin, and photo metadata. Those affect download, decode, and memory more than row count. The SectionList windows rows, memoized cells display a few fields and one thumbnail, and gallery photos are loaded near the current page.
+- Search folds case and accents for names and aliases. Filters use OR within a category and AND across categories. Size uses average available weight in kilograms with breakpoints at 10, 25, and 45. Missing values stay unknown and do not match an active filter. Trait thresholds are inclusive.
+- The first thumbnail is fetched when a list row needs it. Details and gallery request medium variants as needed and can fall back to an existing thumbnail. A serialized download queue bounds concurrent image work. The cache targets 48 MiB on disk and accepts files up to 2 MiB, evicting older entries as needed. It uses recent accesses during a session and modification time after restart. Previously unseen or evicted photos can show placeholders offline while the full text catalog remains usable.
+- System appearance drives the light and dark palettes. Both screens have recoverable render error boundaries and navigational parameters are typed.
