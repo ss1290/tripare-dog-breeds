@@ -28,7 +28,23 @@ The smoke test used Expo Go 54 on an API 34 Pixel 6 AVD with a 60 Hz display. Th
 
 [Android rendering profiler](screenshots/07-scroll-frame-profiler.png) and [React Native FPS overlay](screenshots/08-scroll-fps-monitor.png) during the 283-breed list scroll. Memory is reported from Android PSS samples.
 
-Frame cadence uses adjacent intended frame timestamps less than 66 ms apart to exclude pauses between gestures. Android's jank and frame-time measurements account for frame work independently. The PSS samples from `dumpsys meminfo` were 261,066, 266,123, 265,074, 262,359, and 264,439 KiB. They include the Expo Go host process. No standalone release startup or memory benchmark was captured, and the emulator run does not establish sustained 60 FPS.
+Frame cadence uses adjacent intended frame timestamps less than 66 ms apart to exclude pauses between gestures. Android's jank and frame-time measurements account for frame work independently. The PSS samples from `dumpsys meminfo` were 261,066, 266,123, 265,074, 262,359, and 264,439 KiB. They include the Expo Go host process. These samples describe the Expo Go development run.
+
+## Standalone Android release
+
+Built an x86_64 release APK (25,298,733 bytes) and ran it on a Pixel 6 Android 14 emulator at 60 Hz. After the first sync, the full catalog opened from disk on each offline process restart.
+
+| Measurement | Result |
+| --- | --- |
+| Cached catalog and search visible in airplane mode, three launches | 0.81 s, 2.77 s, 0.75 s |
+| Active frame submission cadence, scrolling | 58.0 FPS across 119 intervals |
+| Frames in 14 list swipes | 351, including 44 janky frames (12.54%) |
+| Median / 95th-percentile frame time | 29 ms / 48 ms |
+| Peak process PSS during scrolling | 148,425 KiB (144.9 MiB / 152.0 MB) |
+
+Cached startup was sampled by comparing successive emulator frames with the loaded offline list. The numbers include screenshot capture and matching time. The release run displayed the cached catalog within three seconds in all three trials. Sustained 60 FPS and the 150 MB decimal memory target were missed on this emulator.
+
+[Release memory during scrolling](screenshots/09-release-memory.png) shows all 15 Android `dumpsys meminfo` samples. The frame figures come from `dumpsys gfxinfo`. iOS JavaScript export passed. iOS device or simulator performance was not measured on Windows.
 
 ## Reproduce
 
